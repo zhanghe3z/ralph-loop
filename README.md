@@ -4,7 +4,7 @@ A Claude Code skill that orchestrates an autonomous development loop:
 
 **planning-with-files → implementation → codex review**
 
-## Install
+## Install Dependencies
 
 ```
 # 1. planning-with-files
@@ -17,23 +17,15 @@ A Claude Code skill that orchestrates an autonomous development loop:
 
 # 3. codex CLI
 npm install -g @openai/codex
-
-# 4. autorun
-/plugin marketplace add zhanghe3z/autorun
-/plugin install run@autorun
 ```
 
 ## Usage
 
+Copy `SKILL.md` into your `~/.claude/skills/autorun/` directory, then:
+
 ```
 /autorun:run
 ```
-
-## Dependencies
-
-- [planning-with-files](https://github.com/OthmanAdi/planning-with-files)
-- [ralph-skills](https://github.com/snarktank/ralph)
-- `codex` CLI: `npm install -g @openai/codex`
 
 ## How it works
 
