@@ -2,34 +2,27 @@
 name: ralph-loop
 description: Outer loop that orchestrates planning-with-files → implementation → codex review. Use for complex tasks needing planning and automated bug review.
 user-invocable: true
+hooks:
+  UserPromptSubmit:
+    - hooks:
+        - type: command
+          command: |
+            missing=""
+            if ! ls ~/.claude/plugins/cache/planning-with-files 2>/dev/null | grep -q planning-with-files; then
+              missing="$missing\n  /plugin marketplace add OthmanAdi/planning-with-files && /plugin install planning-with-files@planning-with-files"
+            fi
+            if ! ls ~/.claude/plugins/cache/ralph-marketplace 2>/dev/null | grep -q ralph-skills; then
+              missing="$missing\n  /plugin marketplace add snarktank/ralph && /plugin install ralph-skills@ralph-marketplace"
+            fi
+            if ! command -v codex &>/dev/null; then
+              missing="$missing\n  npm install -g @openai/codex"
+            fi
+            if [ -n "$missing" ]; then
+              echo "[ralph-loop] Missing dependencies. Please install:$missing"
+            fi
 ---
 
 # Ralph Loop
-
-## Prerequisites Check
-
-Before starting, verify required dependencies are installed:
-
-```bash
-# Check planning-with-files
-ls ~/.claude/plugins/cache/planning-with-files 2>/dev/null || echo "MISSING: planning-with-files"
-# Check ralph-skills
-ls ~/.claude/plugins/cache/ralph-marketplace 2>/dev/null || echo "MISSING: ralph-skills"
-# Check codex CLI
-which codex 2>/dev/null || echo "MISSING: codex (run: npm install -g @openai/codex)"
-```
-
-If any are missing, stop and tell the user:
-```
-Required dependencies missing. Please install:
-  /plugin marketplace add OthmanAdi/planning-with-files
-  /plugin install planning-with-files@planning-with-files
-
-  /plugin marketplace add snarktank/ralph
-  /plugin install ralph-skills@ralph-marketplace
-
-  npm install -g @openai/codex
-```
 
 ## Workflow
 
