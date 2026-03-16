@@ -7,6 +7,18 @@ A Claude Code skill that orchestrates an autonomous development loop:
 ## Install
 
 ```
+# 1. planning-with-files
+/plugin marketplace add OthmanAdi/planning-with-files
+/plugin install planning-with-files@planning-with-files
+
+# 2. ralph-skills
+/plugin marketplace add snarktank/ralph
+/plugin install ralph-skills@ralph-marketplace
+
+# 3. codex CLI
+npm install -g @openai/codex
+
+# 4. ralph-loop
 /plugin marketplace add zhanghe3z/ralph-loop
 /plugin install ralph-loop@ralph-loop
 ```
