@@ -6,6 +6,31 @@ user-invocable: true
 
 # Ralph Loop
 
+## Prerequisites Check
+
+Before starting, verify required dependencies are installed:
+
+```bash
+# Check planning-with-files
+ls ~/.claude/plugins/cache/planning-with-files 2>/dev/null || echo "MISSING: planning-with-files"
+# Check ralph-skills
+ls ~/.claude/plugins/cache/ralph-marketplace 2>/dev/null || echo "MISSING: ralph-skills"
+# Check codex CLI
+which codex 2>/dev/null || echo "MISSING: codex (run: npm install -g @openai/codex)"
+```
+
+If any are missing, stop and tell the user:
+```
+Required dependencies missing. Please install:
+  /plugin marketplace add OthmanAdi/planning-with-files
+  /plugin install planning-with-files@planning-with-files
+
+  /plugin marketplace add snarktank/ralph
+  /plugin install ralph-skills@ralph-marketplace
+
+  npm install -g @openai/codex
+```
+
 ## Workflow
 
 1. **Plan** — invoke `/planning-with-files:plan` for the task
