@@ -1,0 +1,19 @@
+{
+  "name": "ralph-loop",
+  "version": "1.0.0",
+  "description": "Outer loop skill that orchestrates planning-with-files → implementation → codex review. Requires planning-with-files and ralph-skills plugins.",
+  "author": {
+    "name": "zhanghe3z",
+    "url": "https://github.com/zhanghe3z"
+  },
+  "repository": "https://github.com/zhanghe3z/ralph-loop",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "codex",
+    "loop",
+    "ralph",
+    "workflow",
+    "agent-skills"
+  ]
+}

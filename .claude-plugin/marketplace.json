@@ -1,0 +1,15 @@
+{
+  "name": "ralph-loop",
+  "owner": {
+    "name": "zhanghe3z",
+    "url": "https://github.com/zhanghe3z"
+  },
+  "plugins": [
+    {
+      "name": "ralph-loop",
+      "source": "./",
+      "description": "Outer loop skill orchestrating planning-with-files → implementation → codex review.",
+      "version": "1.0.0"
+    }
+  ]
+}
