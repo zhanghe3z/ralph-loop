@@ -1,8 +1,8 @@
-# ralph-loop
+# autorun
 
 A Claude Code skill that orchestrates an autonomous development loop:
 
-**planning-with-files → implementation → codex review → repeat**
+**planning-with-files → implementation → codex review**
 
 ## Install
 
@@ -18,20 +18,19 @@ A Claude Code skill that orchestrates an autonomous development loop:
 # 3. codex CLI
 npm install -g @openai/codex
 
-# 4. ralph-loop
-/plugin marketplace add zhanghe3z/ralph-loop
-/plugin install ralph-loop@ralph-loop
+# 4. autorun
+/plugin marketplace add zhanghe3z/autorun
+/plugin install run@autorun
 ```
 
 ## Usage
 
 ```
-/ralph-loop
+/autorun:run
 ```
 
 ## Dependencies
 
-Requires these plugins to be installed:
 - [planning-with-files](https://github.com/OthmanAdi/planning-with-files)
 - [ralph-skills](https://github.com/snarktank/ralph)
 - `codex` CLI: `npm install -g @openai/codex`
@@ -41,4 +40,3 @@ Requires these plugins to be installed:
 1. Invokes `/planning-with-files:plan` to create `task_plan.md` and manage context
 2. Executes phases until planning-with-files reports `ALL PHASES COMPLETE`
 3. Runs codex with `gpt-5.3-codex` at `high` reasoning effort to review and fix bugs
-4. Loops back if codex made changes (max 3 review cycles)
